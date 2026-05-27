@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radix | Bolsas de Bioplástico Sostenibles</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Poppins (friendly, organic and dynamic) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        radix: {
+                            beige: '#F4F1EA',       /* Beige suave de fondo */
+                            'beige-dark': '#E6E1D3',  /* Beige de contraste para hovers */
+                            green: '#2E7D32',       /* Verde principal orgánico */
+                            'green-light': '#81C784',  /* Verde claro fresco */
+                            'green-dark': '#1B5E20',   /* Verde oscuro premium */
+                            text: '#2C302E'          /* Gris carbón para máxima legibilidad */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Custom styled scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F1EA; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #81C784; 
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2E7D32; 
+        }
+    </style>
+</head>
+<body class="bg-radix-beige text-radix-text font-sans antialiased selection:bg-radix-green selection:text-white">
+
+    <!-- Navigation Header -->
+    <nav class="bg-white/90 backdrop-blur-md fixed w-full z-50 top-0 shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <span class="text-3xl font-extrabold text-radix-green tracking-tight">Radix<span class="text-radix-green-light">.</span></span>
+                </div>
+                
+                <!-- Desktop Links -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-gray-700 hover:text-radix-green font-medium transition-colors">Inicio</a>
+                    <a href="#productos" class="text-gray-700 hover:text-radix-green font-medium transition-colors">Productos</a>
+                    <a href="#nosotros" class="text-gray-700 hover:text-radix-green font-medium transition-colors">Nosotros</a>
+                    <a href="#ia-hub" class="text-gray-700 hover:text-radix-green font-medium transition-colors flex items-center gap-1.5">
+                        <span class="animate-pulse text-radix-green">✨</span> Recetario IA
+                    </a>
+                    
+                    <!-- Shopping Cart Icon Trigger -->
+                    <div class="relative cursor-pointer group p-2" onclick="toggleCart()">
+                        <i class="fa-solid fa-cart-shopping text-xl text-gray-700 group-hover:text-radix-green transition-colors"></i>
+                        <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-radix-green rounded-full shadow-sm">0</span>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu and Cart Buttons -->
+                <div class="md:hidden flex items-center space-x-4">
+                    <div class="relative cursor-pointer p-2" onclick="toggleCart()">
+                        <i class="fa-solid fa-cart-shopping text-xl text-gray-700 hover:text-radix-green transition-colors"></i>
+                        <span id="cart-count-mobile" class="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-radix-green rounded-full">0</span>
+                    </div>
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-radix-green focus:outline-none p-1">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-100 shadow-lg absolute w-full left-0 transition-all duration-300">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#inicio" class="block px-3 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-radix-green hover:bg-radix-beige transition-colors" onclick="toggleMobileMenu()">Inicio</a>
+                <a href="#productos" class="block px-3 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-radix-green hover:bg-radix-beige transition-colors" onclick="toggleMobileMenu()">Productos</a>
+                <a href="#nosotros" class="block px-3 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-radix-green hover:bg-radix-beige transition-colors" onclick="toggleMobileMenu()">Nosotros</a>
+                <a href="#ia-hub" class="block px-3 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-radix-green hover:bg-radix-beige transition-colors" onclick="toggleMobileMenu()">Chef Desperdicio Cero</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sliding Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out z-[60] flex flex-col">
+        <!-- Cart Header -->
+        <div class="p-6 flex items-center justify-between border-b border-gray-100 bg-radix-beige/40">
+            <h2 class="text-2xl font-bold text-radix-green-dark flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping"></i> Tu Pedido
+            </h2>
+            <button onclick="toggleCart()" class="text-gray-400 hover:text-red-500 transition-all p-2 rounded-full hover:bg-red-50">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Dynamic Cart Items Container -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Empty state message template -->
+            <div id="empty-cart-msg" class="text-center text-gray-400 py-16 flex flex-col items-center">
+                <div class="w-20 h-20 bg-radix-beige rounded-full flex items-center justify-center mb-4 text-radix-green-light">
+                    <i class="fa-solid fa-basket-shopping text-3xl"></i>
+                </div>
+                <p class="font-bold text-gray-700">Tu carrito está vacío</p>
+                <p class="text-xs max-w-xs mt-1">¡Selecciona bolsas sostenibles para iniciar tu cambio ecológico hoy mismo!</p>
+            </div>
+        </div>
+
+        <!-- Cart Summary and Checkout Button -->
+        <div class="p-6 border-t border-gray-100 bg-white shadow-[0_-4px_10px_rgba(0,0,0,0.03)]">
+            <div class="flex justify-between items-center text-lg font-bold text-gray-800 mb-6">
+                <span>Total estimado:</span>
+                <span id="cart-total" class="text-2xl text-radix-green-dark">$0.00</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-radix-green hover:bg-radix-green-dark text-white font-bold py-4 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 transform hover:-translate-y-1">
+                Procesar Pedido por WhatsApp <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <p class="text-[11px] text-center text-gray-400 mt-3">Envío e impuestos coordinados directamente con nuestro equipo de atención.</p>
+        </div>
+    </div>
+    
+    <!-- Cart Overlay backdrop -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[55] hidden transition-opacity" onclick="toggleCart()"></div>
+
+    <!-- Hero Banner Section -->
+    <section id="inicio" class="pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden relative">
+        <div class="absolute top-20 right-10 w-80 h-80 bg-radix-green-light rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"></div>
+        <div class="absolute bottom-10 left-10 w-96 h-96 bg-yellow-100 rounded-full mix-blend-multiply filter blur-3xl opacity-25 animate-float" style="animation-delay: 2s"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- Hero Text Content -->
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <span class="inline-block py-1.5 px-4 rounded-full bg-radix-green/10 text-radix-green-dark font-bold text-sm mb-6 border border-radix-green/20">
+                        🌱 Bio-Empaques de Alta Calidad
+                    </span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-950 leading-tight mb-6">
+                        El futuro de tus compras es <span class="text-transparent bg-clip-text bg-gradient-to-r from-radix-green to-radix-green-light">Circular</span>.
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Bolsas de mercado 100% compostables hechas de residuos orgánicos de frutas y vegetales. Diseñadas para ser extremadamente fuertes y seguras para el planeta.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#productos" class="bg-radix-green hover:bg-radix-green-dark text-white font-bold py-4 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 text-center">
+                            Explorar Catálogo
+                        </a>
+                        <a href="#ia-hub" class="bg-white hover:bg-radix-beige-dark text-radix-green-dark font-bold py-4 px-8 rounded-xl border-2 border-radix-green/20 transition-all text-center flex items-center justify-center gap-2">
+                            ✨ Chef Desperdicio Cero
+                        </a>
+                    </div>
+                </div>
+                <!-- Hero Graphic Mockup -->
+                <div class="lg:w-1/2 relative">
+                    <div class="relative w-full aspect-square max-w-md mx-auto">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-radix-green-light to-yellow-100 rounded-[3rem] rotate-6 opacity-40 transform hover:rotate-12 transition-transform duration-500 shadow-md"></div>
+                        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80" alt="Bolsa Bioplástica Sostenible de Frutas Radix" class="absolute inset-0 w-full h-full object-cover rounded-[3rem] shadow-2xl z-10 animate-float" style="animation-duration: 5s;">
+                        
+                        <!-- Floating graphic tags -->
+                        <div class="absolute -left-6 top-1/4 bg-white p-3.5 rounded-2xl shadow-xl z-20 flex items-center gap-3 animate-bounce-slow">
+                            <div class="bg-green-100 p-2 rounded-full text-radix-green">
+                                <i class="fa-solid fa-recycle text-xl"></i>
+                            </div>
+                            <span class="font-bold text-xs text-gray-800">100% Compostable</span>
+                        </div>
+                        <div class="absolute -right-4 bottom-1/4 bg-white p-3.5 rounded-2xl shadow-xl z-20 flex items-center gap-3 animate-bounce-slow" style="animation-delay: 1.5s;">
+                            <div class="bg-yellow-100 p-2 rounded-full text-yellow-600">
+                                <i class="fa-solid fa-weight-hanging text-xl"></i>
+                            </div>
+                            <span class="font-bold text-xs text-gray-800">Soporta más de 12kg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Benefits Banner -->
+    <section class="py-16 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">La Alternativa Consciente</h2>
+                <p class="text-gray-500 max-w-xl mx-auto">Cuidamos el ciclo biológico utilizando tecnología avanzada para sustituir de raíz el plástico de un solo uso.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-radix-beige/50 p-8 rounded-3xl text-center transform transition duration-300 hover:-translate-y-2 hover:shadow-lg border border-radix-green/5 group">
+                    <div class="w-16 h-16 mx-auto bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform text-radix-green">
+                        <i class="fa-solid fa-leaf text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Retorno Orgánico</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Nuestras bolsas se reintegran al suelo como abono de alta calidad en menos de 180 días en composta.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-radix-beige/50 p-8 rounded-3xl text-center transform transition duration-300 hover:-translate-y-2 hover:shadow-lg border border-radix-green/5 group">
+                    <div class="w-16 h-16 mx-auto bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform text-radix-green">
+                        <i class="fa-solid fa-dumbbell text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Resistencia Garantizada</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Sometidas a rigurosas pruebas de tracción y carga para evitar desgarros involuntarios durante tu mercado.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-radix-beige/50 p-8 rounded-3xl text-center transform transition duration-300 hover:-translate-y-2 hover:shadow-lg border border-radix-green/5 group">
+                    <div class="w-16 h-16 mx-auto bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform text-radix-green">
+                        <i class="fa-solid fa-arrows-spin text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Economía Circular</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Sustentadas por un modelo ecológico que rescata excedentes de procesamiento agrícola e industrial.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="productos" class="py-20 bg-radix-beige/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2">Nuestro Catálogo Comercial</h2>
+                    <p class="text-gray-500">Presentaciones de bioplástico disponibles para envío inmediato.</p>
+                </div>
+                <div class="flex gap-2.5">
+                    <span class="bg-white px-4 py-2 rounded-full text-xs font-bold text-radix-green shadow-sm border border-gray-100 flex items-center gap-1.5"><i class="fa-solid fa-truck"></i> Delivery Caracas</span>
+                    <span class="bg-white px-4 py-2 rounded-full text-xs font-bold text-radix-green shadow-sm border border-gray-100 flex items-center gap-1.5"><i class="fa-solid fa-shield"></i> Envíos Nacionales</span>
+                </div>
+            </div>
+
+            <!-- Product Cards Responsive Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="product-container">
+                <!-- Injected dynamically by Javascript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="nosotros" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-radix-green rounded-[3rem] p-8 md:p-16 relative overflow-hidden shadow-2xl">
+                <!-- BG Accents -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full transform translate-x-1/3 -translate-y-1/3"></div>
+                <div class="absolute bottom-0 left-0 w-48 h-48 bg-radix-green-dark opacity-30 rounded-full transform -translate-x-1/2 translate-y-1/2"></div>
+                
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Nuestra Filosofía</h2>
+                        <div class="w-16 h-2 bg-yellow-400 mb-6 rounded-full"></div>
+                        <p class="text-white text-lg leading-relaxed mb-6">
+                            En <strong class="font-bold text-yellow-200">Radix, C.A.</strong>, nos inspiramos en los procesos cíclicos naturales donde no existe el concepto de basura. Transformamos residuos en recursos valiosos de impacto social y ambiental.
+                        </p>
+                        <p class="text-radix-beige/80 text-md leading-relaxed mb-8">
+                            A través de alianzas con procesadores alimenticios nacionales, recolectamos remanentes orgánicos de frutas y hortalizas, recuperando sus componentes poliméricos esenciales para la fabricación de bioplásticos prístinos de alto rendimiento.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/25 text-center">
+                                <h4 class="text-3xl font-bold text-yellow-300 mb-1">0%</h4>
+                                <span class="text-white text-xs">Derivados del Petróleo</span>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/25 text-center">
+                                <h4 class="text-3xl font-bold text-yellow-300 mb-1">100%</h4>
+                                <span class="text-white text-xs">Materia Vegetal</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative h-full min-h-[320px] lg:min-h-[420px] rounded-3xl overflow-hidden shadow-lg border-4 border-white/15">
+                        <img src="https://images.unsplash.com/photo-1610420491060-d2c67c52861c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bolsas de mercado biodegradables Radix" class="absolute inset-0 w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chef Desperdicio Cero Section -->
+    <section id="ia-hub" class="py-24 bg-radix-beige/50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="inline-block py-1.5 px-3.5 rounded-full bg-radix-green/10 text-radix-green-dark font-extrabold text-xs mb-4 border border-radix-green/20">
+                    ✨ Chef Desperdicio Cero ✨
+                </span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">Cocina con Consciencia Circular</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto text-sm leading-relaxed">
+                    Aproximadamente el 40% de los residuos del hogar provienen de alimentos. Antes de desechar ingredientes que están perdiendo su frescura, ¡permite que nuestro chef impulsado por Inteligencia Artificial diseñe una receta deliciosa para ti!
+                </p>
+            </div>
+
+            <!-- Recipe Generation Layout -->
+            <div class="bg-white rounded-[2.5rem] p-6 md:p-12 shadow-xl border border-gray-100">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <!-- Form Input Block -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2.5">
+                            <i class="fa-solid fa-utensils text-radix-green"></i> Planificador Sostenible
+                        </h3>
+                        <p class="text-gray-500 text-xs leading-relaxed mb-6">
+                            Ingresa los ingredientes o vegetales que tienes en la nevera a punto de expirar y el se confeccionarán recetas ingeniosas de aprovechamiento inmediato.
+                        </p>
+                        
+                        <div class="space-y-5 mb-6">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Ingredientes Sobrantes</label>
+                                <textarea id="ai-kitchen-ingredients" rows="4" placeholder="Ej: Tomates muy maduros, tallos de cilantro arrugados, una cebolla a la mitad, pan duro de hace días..." class="w-full px-4 py-3 text-sm rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-radix-green resize-none bg-radix-beige/20 transition-all"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Nivel de preparación</label>
+                                <div class="flex gap-6">
+                                    <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+                                        <input type="radio" name="ai-kitchen-level" value="facil" checked class="w-4 h-4 text-radix-green focus:ring-radix-green border-gray-300">
+                                        Fácil e ingenioso (15 mins)
+                                    </label>
+                                    <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+                                        <input type="radio" name="ai-kitchen-level" value="gourmet" class="w-4 h-4 text-radix-green focus:ring-radix-green border-gray-300">
+                                        Sorprendente / Gourmet
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="generateZeroWasteRecipe()" class="w-full bg-radix-green hover:bg-radix-green-dark text-white font-bold py-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Diseñar Receta de Aprovechamiento
+                        </button>
+                    </div>
+
+                    <!-- AI Recipe Output Block -->
+                    <div class="bg-radix-beige/30 p-6 md:p-8 rounded-2xl border border-radix-green/10 min-h-[380px] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-gray-200/60 pb-3 mb-4">
+                                <span class="font-bold text-gray-800 text-sm">Ficha de Aprovechamiento</span>
+                                <span class="text-[10px] bg-radix-green/15 text-radix-green-dark px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Chef</span>
+                            </div>
+                            
+                            <!-- Loading animation -->
+                            <div id="recipe-loading" class="hidden flex flex-col items-center justify-center py-16">
+                                <div class="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-radix-green"></div>
+                                <p class="text-sm font-semibold text-radix-green-dark mt-4 animate-pulse">Analizando ingredientes y diseñando tu menú orgánico...</p>
+                            </div>
+
+                            <!-- Initial Placeholder -->
+                            <div id="recipe-placeholder" class="text-center py-12 text-gray-400">
+                                <i class="fa-solid fa-seedling text-4xl mb-4 text-radix-green-light opacity-50"></i>
+                                <p class="text-sm font-bold text-gray-700">Tu receta aparecerá aquí</p>
+                                <p class="text-xs max-w-xs mx-auto mt-1">Completa los ingredientes del formulario a la izquierda para formular un platillo cero desperdicio.</p>
+                            </div>
+
+                            <!-- Recipe Results -->
+                            <div id="recipe-results" class="hidden space-y-4 max-h-[380px] overflow-y-auto pr-2 text-gray-700 text-sm leading-relaxed">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-gray-800 pb-12 mb-8">
+                <!-- Info Column -->
+                <div>
+                    <span class="text-3xl font-extrabold text-radix-green tracking-tight mb-4 block">Radix<span class="text-radix-green-light">.</span></span>
+                    <p class="text-gray-400 text-xs leading-relaxed mb-6">Pioneros en la manufactura de bio-empaques compostables e integradores de tecnología circular en el mercado venezolano.</p>
+                    <div class="flex space-x-3.5">
+                        <a href="#" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-radix-green hover:text-white transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-radix-green hover:text-white transition-colors">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-radix-green hover:text-white transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Products column -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider mb-6 text-white border-l-2 border-radix-green pl-2.5">Catálogo</h4>
+                    <ul class="space-y-3 text-xs text-gray-400">
+                        <li><a href="#productos" class="hover:text-radix-green transition-colors">Bolsas Tipo Camiseta</a></li>
+                        <li><a href="#productos" class="hover:text-radix-green transition-colors">Tote Bags Reutilizables</a></li>
+                        <li><a href="#productos" class="hover:text-radix-green transition-colors">Bolsas de Residuos Hogar</a></li>
+                        <li><a href="#productos" class="hover:text-radix-green transition-colors">Pedidos Corporativos</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Support Column -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider mb-6 text-white border-l-2 border-radix-green pl-2.5">Ayuda</h4>
+                    <ul class="space-y-3 text-xs text-gray-400">
+                        <li><a href="#" class="hover:text-radix-green transition-colors">Envíos y Despachos</a></li>
+                        <li><a href="#" class="hover:text-radix-green transition-colors">Métodos de Pago</a></li>
+                        <li><a href="#" class="hover:text-radix-green transition-colors">Términos de Compostaje</a></li>
+                        <li><a href="#" class="hover:text-radix-green transition-colors">Contacto Corporativo</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact column -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider mb-6 text-white border-l-2 border-radix-green pl-2.5">Contacto</h4>
+                    <ul class="space-y-4 text-xs text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-0.5 text-radix-green"></i>
+                            <span>Caracas, Distrito Capital, Venezuela.</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-radix-green"></i>
+                            <span>ventas@radixbio.com</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-radix-green"></i>
+                            <span>+58 414 377 6888</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                <p>&copy; 2026 Radix, C.A. Todos los derechos reservados. Diseñado bajo filosofía residuo cero.</p>
+                <div class="flex space-x-4">
+                    <i class="fa-solid fa-money-bill-transfer text-xl hover:text-white transition-colors" title="Pago Móvil / Transferencia"></i>
+                    <i class="fa-brands fa-cc-visa text-xl hover:text-white transition-colors"></i>
+                    <i class="fa-brands fa-cc-mastercard text-xl hover:text-white transition-colors"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Floating Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-6 py-3.5 rounded-full shadow-2xl flex items-center gap-3 z-[70] transition-all duration-300 opacity-0 translate-y-10 pointer-events-none text-sm">
+        <i class="fa-solid fa-circle-check text-radix-green-light"></i>
+        <span id="toast-msg" class="font-medium">Producto añadido correctamente</span>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // Catalog Products Definition
+        const products = [
+            {
+                id: 1,
+                name: 'Pack "Mercado Fresco"',
+                type: 'Bolsa tipo Camiseta',
+                desc: 'Bolsas de mercado tradicionales biodegradables. Resistentes y espaciosas. Paquete de 50 unidades.',
+                price: 12.50,
+                image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80',
+                badge: 'Más Vendido'
+            },
+            {
+                id: 2,
+                name: 'Bolsa "Radix Premium"',
+                type: 'Tote Bag Reutilizable',
+                desc: 'Mayor grosor y diseño minimalista ideal para compras semanales y uso recurrente prolongado.',
+                price: 3.00,
+                image: 'https://images.unsplash.com/photo-1531256379416-9f000e90aacc?auto=format&fit=crop&w=600&q=80',
+                badge: 'Premium'
+            },
+            {
+                id: 3,
+                name: 'Pack "Hogar Sostenible"',
+                type: 'Bolsas de Residuos Orgánicos',
+                desc: 'Bolsas diseñadas para recolectar desechos orgánicos en el hogar. Se compostan junto con la basura. Rollo de 30 unidades.',
+                price: 8.99,
+                image: 'https://images.unsplash.com/photo-1584447128309-b66b7a4f1b63?auto=format&fit=crop&w=600&q=80',
+                badge: 'Hogar'
+            },
+            {
+                id: 4,
+                name: 'Kit "Aliado Comercial"',
+                type: 'Suministro Corporativo',
+                desc: 'Caja al mayor con 500 unidades de bolsas tipo camiseta para pequeños y medianos comercios ecológicos.',
+                price: 95.00,
+                image: 'https://images.unsplash.com/photo-1473186578172-c141e6798cf4?auto=format&fit=crop&w=600&q=80',
+                badge: 'Corporativo'
+            }
+        ];
+
+        let cart = [];
+        let isCartOpen = false;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+            
+            // Navbar behavior on scroll
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                if (window.scrollY > 10) {
+                    nav.classList.add('shadow-md');
+                    nav.classList.replace('bg-white/90', 'bg-white/95');
+                } else {
+                    nav.classList.remove('shadow-md');
+                    nav.classList.replace('bg-white/95', 'bg-white/90');
+                }
+            });
+        });
+
+        // Dynamic Product Generation
+        function renderProducts() {
+            const container = document.getElementById('product-container');
+            container.innerHTML = '';
+
+            products.forEach(product => {
+                const badgeHTML = product.badge ? 
+                    `<span class="absolute top-4 left-4 bg-yellow-400 text-yellow-950 text-[10px] font-bold px-3 py-1 rounded-full shadow-sm z-10 uppercase tracking-wider">${product.badge}</span>` : '';
+
+                const cardHTML = `
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col h-full border border-gray-100 group">
+                        <div class="relative overflow-hidden aspect-video bg-gray-50">
+                            ${badgeHTML}
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-radix-green text-[10px] font-bold uppercase tracking-wider mb-2 block">${product.type}</span>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">${product.name}</h3>
+                            <p class="text-gray-500 text-xs mb-6 flex-grow leading-relaxed">${product.desc}</p>
+                            
+                            <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-50">
+                                <span class="text-2xl font-bold text-gray-950">$${product.price.toFixed(2)}</span>
+                                <button onclick="addToCart(${product.id})" class="bg-radix-beige hover:bg-radix-green hover:text-white text-radix-green-dark w-11 h-11 rounded-full flex items-center justify-center transition-all shadow-sm focus:outline-none">
+                                    <i class="fa-solid fa-plus text-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHTML;
+            });
+        }
+
+        // Toggle UI cart drawer
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            
+            isCartOpen = !isCartOpen;
+            
+            if (isCartOpen) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.add('opacity-100'), 10);
+                document.body.style.overflow = 'hidden';
+            } else {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.remove('opacity-100');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+                document.body.style.overflow = '';
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast(`¡${product.name} añadido al carrito!`);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateQuantity(productId, delta) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').innerText = totalItems;
+            document.getElementById('cart-count-mobile').innerText = totalItems;
+
+            const cartContainer = document.getElementById('cart-items');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            
+            // Clear existing products rendered to avoid replication
+            const existingRows = cartContainer.querySelectorAll('.cart-item-row');
+            existingRows.forEach(row => row.remove());
+
+            let total = 0;
+
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'flex';
+            } else {
+                emptyMsg.style.display = 'none';
+                
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+
+                    const itemHTML = `
+                        <div class="cart-item-row flex gap-4 bg-white p-3 rounded-2xl border border-gray-100 shadow-sm relative">
+                            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-xl bg-gray-50">
+                            <div class="flex-1 flex flex-col justify-between">
+                                <div class="pr-6">
+                                    <h4 class="font-bold text-gray-800 text-xs leading-snug">${item.name}</h4>
+                                    <span class="text-radix-green text-xs font-semibold block mt-0.5">$${item.price.toFixed(2)}</span>
+                                </div>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <div class="flex items-center bg-radix-beige/60 rounded-lg border border-gray-100">
+                                        <button onclick="updateQuantity(${item.id}, -1)" class="w-7 h-7 flex items-center justify-center text-gray-600 hover:text-radix-green font-bold text-xs">-</button>
+                                        <span class="text-xs font-bold w-5 text-center text-gray-800">${item.quantity}</span>
+                                        <button onclick="updateQuantity(${item.id}, 1)" class="w-7 h-7 flex items-center justify-center text-gray-600 hover:text-radix-green font-bold text-xs">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="removeFromCart(${item.id})" class="absolute top-2.5 right-2.5 w-6 h-6 flex items-center justify-center text-gray-300 hover:text-red-500 transition-colors">
+                                <i class="fa-solid fa-trash text-xs"></i>
+                            </button>
+                        </div>
+                    `;
+                    cartContainer.insertAdjacentHTML('beforeend', itemHTML);
+                });
+            }
+
+            document.getElementById('cart-total').innerText = `$${total.toFixed(2)}`;
+        }
+
+        // --- STREAMING_CHUNK: Adding checkout order serialization and WhatsApp redirection... -->
+        // Toast Alerts
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = message;
+            
+            toast.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // Whatsapp Checkout Processing
+        function checkout() {
+            if (cart.length === 0) {
+                showToast("Por favor añade productos a tu pedido");
+                return;
+            }
+
+            // Construct text order
+            let message = `*🌿 Pedido de Compras Sostenibles Radix, C.A.*\n\n`;
+            let total = 0;
+            cart.forEach(item => {
+                const sub = item.price * item.quantity;
+                message += `• *${item.name}* (${item.type}) - Cant: ${item.quantity} - Sub: $${sub.toFixed(2)}\n`;
+                total += sub;
+            });
+            message += `\n*Total Estimado:* $${total.toFixed(2)}\n\n`;
+            message += `Me gustaría coordinar el pago (Pago Móvil / Zelle / Divisas) y la entrega en Caracas o interior del país.`;
+
+            const encodedMsg = encodeURIComponent(message);
+            const whatsappLink = `https://wa.me/584121234567?text=${encodedMsg}`;
+
+            // Create beautiful confirmation modal
+            const modalHTML = `
+                <div id="checkout-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+                    <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full text-center shadow-2xl">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-radix-green">
+                            <i class="fa-solid fa-cart-arrow-down text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">¡Todo Listo!</h3>
+                        <p class="text-gray-500 text-xs leading-relaxed mb-6">Serás redirigido a nuestro canal oficial de WhatsApp para procesar tu orden ecológica.</p>
+                        <div class="flex gap-3 justify-center">
+                            <button onclick="document.getElementById('checkout-modal').remove()" class="px-4 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold text-gray-600 hover:bg-gray-50">Cancelar</button>
+                            <a href="${whatsappLink}" target="_blank" onclick="finalizeCheckout()" class="px-5 py-2.5 rounded-xl bg-radix-green hover:bg-radix-green-dark text-white text-xs font-bold transition-all inline-flex items-center gap-1.5 shadow-md">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> Enviar Mensaje
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        function finalizeCheckout() {
+            document.getElementById('checkout-modal').remove();
+            toggleCart();
+            cart = [];
+            updateCartUI();
+        }
+
+        // --- STREAMING_CHUNK: Integrating Gemini AI call handler with retries... -->
+        // --- GEMINI API CONNECTIONS ---
+        async function callGemini(prompt, systemInstruction = "") {
+            const apiKey = ""; // API key resolved at execution block
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }]
+            };
+            
+            if (systemInstruction) {
+                payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+            }
+
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        return data.candidates?.[0]?.content?.parts?.[0]?.text;
+                    }
+                } catch (error) {
+                    // Retry with silent exponential delay
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+            throw new Error("No pudimos contactar a los servidores biológicos de Gemini. Inténtalo de nuevo.");
+        }
+
+        // --- STREAMING_CHUNK: Implementing Chef Recipe generator dynamic formatter... -->
+        // AI Recipe Generator Implementation
+        async function generateZeroWasteRecipe() {
+            const ingredients = document.getElementById('ai-kitchen-ingredients').value.trim();
+            const level = document.querySelector('input[name="ai-kitchen-level"]:checked').value;
+
+            if (!ingredients) {
+                showToast("Por favor escribe qué ingredientes te quedan");
+                return;
+            }
+
+            const loading = document.getElementById('recipe-loading');
+            const placeholder = document.getElementById('recipe-placeholder');
+            const resultsDiv = document.getElementById('recipe-results');
+
+            loading.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            resultsDiv.classList.add('hidden');
+
+            const systemPrompt = "Eres un chef creativo experto en cocina sostenible, residuo cero (zero waste) y conservación de alimentos. Ofreces consejos inspiradores para reducir el desperdicio.";
+            const userPrompt = `Tengo estos ingredientes que están a punto de vencerse o madurarse de más: "${ingredients}". Diseña una receta de aprovechamiento única, deliciosa y práctica en nivel "${level === 'facil' ? 'fácil e ingenioso para resolver en 15 minutos' : 'sorprendente, creativo y elegante con aire gourmet'}" en idioma español. Da un título divertido al plato, lista de ingredientes aprovechados, paso a paso sencillos y un mini consejo verde para mantener estos ingredientes frescos en el futuro. Formatea el texto con títulos claros usando emojis (no uses markdown pesado, usa párrafos claros).`;
+
+            try {
+                const responseText = await callGemini(userPrompt, systemPrompt);
+                
+                // Format response tags into standard HTML
+                const formattedText = responseText
+                    .replace(/\n\n/g, '<br><br>')
+                    .replace(/\n/g, '<br>')
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+                resultsDiv.innerHTML = `
+                    <div class="p-4 bg-white rounded-xl border border-radix-green/10 shadow-sm leading-relaxed text-xs">
+                        <p class="text-gray-700">${formattedText}</p>
+                    </div>
+                `;
+                resultsDiv.classList.remove('hidden');
+            } catch (err) {
+                resultsDiv.innerHTML = `
+                    <div class="bg-red-50 text-red-700 p-4 rounded-xl border border-red-200 text-xs">
+                        <i class="fa-solid fa-triangle-exclamation mr-1"></i> ${err.message || "Error al conectar con el Chef AI."}
+                    </div>
+                `;
+                resultsDiv.classList.remove('hidden');
+            } finally {
+                loading.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
